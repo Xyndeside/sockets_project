@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Application</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="authScreen" class="screen active">
+    <div class="auth-container">
+        <h1>Добро пожаловать в чат</h1>
+        <div class="auth-form">
+            <input type="text" id="usernameInput" placeholder="Введите никнейм" maxlength="20">
+            <button id="loginBtn">Войти</button>
+            <div id="authError" class="error-message"></div>
+        </div>
+    </div>
+</div>
+
+<div id="chatScreen" class="screen">
+    <div class="chat-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>Комнаты</h2>
+                <button id="createRoomBtn" class="btn-icon" title="Создать комнату">+</button>
+            </div>
+            <div id="roomsList" class="rooms-list"></div>
+
+            <div class="sidebar-section">
+                <h3>Участники</h3>
+                <div id="participantsList" class="participants-list"></div>
+            </div>
+
+            <div class="user-info">
+                <span id="currentUsername"></span>
+                <button id="logoutBtn" class="btn-small">Выйти</button>
+            </div>
+        </div>
+
+        <div class="chat-area">
+            <div class="chat-header">
+                <div>
+                    <h2 id="currentRoomName">Выберите комнату</h2>
+                    <p id="currentRoomTopic" class="room-topic"></p>
+                </div>
+                <button id="leaveRoomBtn" class="btn-small" style="display: none;">Покинуть комнату</button>
+            </div>
+
+            <div id="messagesContainer" class="messages-container"></div>
+
+            <div id="typingIndicator" class="typing-indicator"></div>
+
+            <div class="message-input-container">
+                <textarea id="messageInput" placeholder="Введите сообщение... (макс. 300 символов)" maxlength="300"></textarea>
+                <button id="sendBtn">Отправить</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="createRoomModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Создать комнату</h2>
+            <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <input type="text" id="roomNameInput" placeholder="Название комнаты" maxlength="30">
+            <input type="text" id="roomTopicInput" placeholder="Тема комнаты" maxlength="50">
+            <label class="checkbox-label">
+                <input type="checkbox" id="roomPrivateCheckbox">
+                Приватная комната
+            </label>
+            <div id="allowedUsersContainer" style="display: none;">
+                <textarea id="allowedUsersInput" placeholder="Разрешённые пользователи (через запятую)"></textarea>
+            </div>
+            <div class="modal-actions">
+                <button id="confirmCreateRoomBtn" class="btn-primary">Создать</button>
+                <button class="modal-cancel">Отмена</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="notificationToast" class="notification-toast"></div>
+
+<script src="https://cdn.socket.io/4.6.0/socket.io.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
